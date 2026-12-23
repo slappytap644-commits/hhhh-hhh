@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNews — Мир технологий</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+
+<header class="header">
+    <div class="container nav-container">
+        <a href="index.html" class="logo">
+            Tech<span>News</span>
+        </a>
+
+        <nav class="nav">
+            <a href="index.html" class="active">Главная</a>
+            <a href="news.html">Новости</a>
+            <a href="article.html?id=1">Статьи</a>
+        </nav>
+
+        <button class="theme-btn" id="themeBtn">☾</button>
+    </div>
+</header>
+
+<main>
+
+    <!-- ГЛАВНЫЙ БЛОК -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">МИР ТЕХНОЛОГИЙ</span>
+
+            <h1>Технологии меняют наше будущее</h1>
+
+            <p>
+                Новости IT, искусственного интеллекта,
+                программирования и современных гаджетов
+                в одном месте.
+            </p>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=1200"
+                alt="Современные цифровые технологии">
+        </div>
+    </section>
+
+    <!-- ПОСЛЕДНИЕ НОВОСТИ -->
+    <section class="section container">
+        <div class="section-heading">
+            <div>
+                <span class="small-title">БУДЬ В КУРСЕ</span>
+                <h2>Последние новости</h2>
+            </div>
+        </div>
+
+        <div class="news-grid" id="homeNews"></div>
+    </section>
+
+    <!-- ПОПУЛЯРНЫЕ КАТЕГОРИИ — НЕ МЕНЯЕМ -->
+    <section class="categories-section">
+        <div class="container">
+            <span class="small-title">ИЗУЧАЙ НОВОЕ</span>
+            <h2>Популярные категории</h2>
+
+            <div class="category-grid">
+                <a href="news.html?category=AI" class="category-card">
+                    <span>🤖</span>
+                    <h3>Искусственный интеллект</h3>
+                    <p>Новые возможности ИИ</p>
+                </a>
+
+                <a href="news.html?category=Программирование" class="category-card">
+                    <span>💻</span>
+                    <h3>Программирование</h3>
+                    <p>Языки и разработка</p>
+                </a>
+
+                <a href="news.html?category=Гаджеты" class="category-card">
+                    <span>📱</span>
+                    <h3>Гаджеты</h3>
+                    <p>Обзоры устройств</p>
+                </a>
+
+                <a href="news.html?category=Технологии" class="category-card">
+                    <span>🚀</span>
+                    <h3>Технологии</h3>
+                    <p>Инновации и открытия</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТНАЯ ФОРМА — НЕ МЕНЯЕМ -->
+    <section class="subscribe-section container">
+        <div>
+            <span class="small-title">ОСТАВАЙСЯ НА СВЯЗИ</span>
+            <h2>Есть вопросы или предложения?</h2>
+            <p>
+                Напиши нам. Мы будем рады твоему сообщению.
+            </p>
+        </div>
+
+        <form id="contactForm" class="contact-form">
+            <input
+                type="text"
+                id="userName"
+                placeholder="Твоё имя"
+                required>
+
+            <input
+                type="email"
+                id="userEmail"
+                placeholder="Твой Email"
+                required>
+
+            <textarea
+                id="userMessage"
+                placeholder="Твоё сообщение"
+                required></textarea>
+
+            <button type="submit" class="main-btn">
+                Отправить сообщение
+            </button>
+
+            <p id="formMessage"></p>
+        </form>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <a href="index.html" class="logo">
+            Tech<span>News</span>
+        </a>
+
+        <p>© 2026 TechNews. Учебный проект.</p>
+        <p>Новости мира технологий</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

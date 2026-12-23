@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости — TechNews</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav-container">
+        <a href="index.html" class="logo">Tech<span>News</span></a>
+
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="news.html" class="active">Новости</a>
+            <a href="article.html?id=1">Статьи</a>
+        </nav>
+
+        <button class="theme-btn" id="themeBtn">☾</button>
+    </div>
+</header>
+
+<main class="container page-content">
+
+    <div class="page-title">
+
+        <h1 style="text-align: right; width: 100%;">
+            Все новости
+        </h1>
+
+        <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 15px;">
+
+            <span class="small-title" style="margin: 0; display: inline-block;">
+                СВЕЖАЯ ИНФОРМАЦИЯ
+            </span>
+
+            <p style="margin: 0;">
+                Самое интересное из мира технологий и IT.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="news-controls">
+        <input type="search" id="searchInput"
+               placeholder="Поиск новостей...">
+
+        <select id="categoryFilter">
+            <option value="Все">Все категории</option>
+            <option value="AI">Искусственный интеллект</option>
+            <option value="Программирование">Программирование</option>
+            <option value="Гаджеты">Гаджеты</option>
+            <option value="Технологии">Технологии</option>
+        </select>
+    </div>
+
+    <p id="newsCount" class="news-count"></p>
+
+    <div class="news-grid" id="newsList"></div>
+
+    <p id="emptyMessage" class="empty-message">
+        По вашему запросу ничего не найдено.
+    </p>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <a href="index.html" class="logo">Tech<span>News</span></a>
+        <p>© 2026 TechNews. Учебный проект.</p>
+        <p>Новости мира технологий</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

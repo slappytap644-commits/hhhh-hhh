@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNews — Журнал технологий</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Оформление только страницы Статьи */
+
+        .journal-page {
+            background: #080d18;
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding-bottom: 70px;
+        }
+
+        .journal-container {
+            max-width: 1150px;
+            margin: auto;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .journal-hero {
+            padding: 85px 20px;
+            background:
+                radial-gradient(circle at 85% 25%, #087ca5 0, transparent 35%),
+                linear-gradient(120deg, #101b35, #092c50);
+            border-bottom: 1px solid rgba(34, 211, 238, .3);
+        }
+
+        .journal-tag {
+            color: #22d3ee;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .journal-hero h1 {
+            max-width: 750px;
+            font-size: clamp(38px, 6vw, 68px);
+            line-height: 1.08;
+            margin: 22px 0;
+        }
+
+        .journal-hero h1 span {
+            color: #22d3ee;
+        }
+
+        .journal-hero p {
+            max-width: 650px;
+            color: #cbd5e1;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .journal-feature {
+            max-width: 1150px;
+            margin: 65px auto;
+            padding: 0 20px;
+        }
+
+        .journal-heading {
+            margin-bottom: 28px;
+        }
+
+        .journal-heading h2 {
+            font-size: 32px;
+            margin-top: 12px;
+        }
+
+        .feature-card {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            overflow: hidden;
+            border: 1px solid rgba(34, 211, 238, .35);
+            border-radius: 22px;
+            background: linear-gradient(135deg, #14294a, #102039);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, .25);
+        }
+
+        .feature-image {
+            min-height: 430px;
+        }
+
+        .feature-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 430px;
+            object-fit: cover;
+        }
+
+        .feature-text {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .feature-label {
+            color: #22d3ee;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .feature-text h2 {
+            font-size: 30px;
+            line-height: 1.25;
+            margin: 18px 0;
+        }
+
+        .feature-text p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+
+        .feature-date {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .journal-button {
+            display: inline-block;
+            width: fit-content;
+            margin-top: 20px;
+            padding: 13px 23px;
+            border-radius: 9px;
+            background: #06b6d4;
+            color: #06111f;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .25s;
+        }
+
+        .journal-button:hover {
+            background: #67e8f9;
+            transform: translateY(-3px);
+        }
+
+        /* Темы */
+
+        .topics-section {
+            max-width: 1150px;
+            margin: 75px auto;
+            padding: 0 20px;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .topic-card {
+            overflow: hidden;
+            border-radius: 17px;
+            background: #111d32;
+            border: 1px solid #263c5c;
+            transition: .3s;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-7px);
+            border-color: #22d3ee;
+            box-shadow: 0 15px 35px rgba(0, 190, 255, .12);
+        }
+
+        .topic-card img {
+            display: block;
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .topic-content {
+            padding: 23px;
+        }
+
+        .topic-category {
+            color: #22d3ee;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .topic-content h3 {
+            font-size: 20px;
+            line-height: 1.4;
+            margin: 13px 0;
+        }
+
+        .topic-content p {
+            color: #aebed1;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .topic-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #22d3ee;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .topic-link:hover {
+            color: white;
+        }
+
+        /* Нижний блок */
+
+        .journal-bottom {
+            max-width: 1110px;
+            margin: 70px auto 0;
+            padding: 45px 25px;
+            text-align: center;
+            border-radius: 20px;
+            background: linear-gradient(120deg, #123d66, #10213d);
+            border: 1px solid rgba(34, 211, 238, .25);
+        }
+
+        .journal-bottom h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .journal-bottom p {
+            color: #cbd5e1;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* Адаптация */
+
+        @media (max-width: 800px) {
+            .feature-card {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-image,
+            .feature-image img {
+                min-height: 270px;
+                height: 270px;
+            }
+
+            .topics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-text {
+                padding: 27px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .journal-hero {
+                padding: 55px 20px;
+            }
+
+            .journal-heading h2 {
+                font-size: 26px;
+            }
+
+            .feature-text h2 {
+                font-size: 25px;
+            }
+        }
+
+        /* ==========================================
+           СВЕТЛАЯ ТЕМА — ТОЛЬКО СТРАНИЦА СТАТЬИ
+        ========================================== */
+
+        body:not(.dark) .journal-page {
+            background: #f2f6fc !important;
+            color: #17243a !important;
+        }
+
+        body:not(.dark) .journal-hero {
+            background:
+                radial-gradient(circle at 85% 25%, #d6f5ff 0, transparent 40%),
+                linear-gradient(120deg, #ffffff, #e8f5ff) !important;
+            border-bottom: 1px solid #d5e5f2;
+        }
+
+        body:not(.dark) .journal-hero h1,
+        body:not(.dark) .journal-heading h2,
+        body:not(.dark) .feature-text h2,
+        body:not(.dark) .topic-content h3,
+        body:not(.dark) .journal-bottom h2 {
+            color: #17243a !important;
+        }
+
+        body:not(.dark) .journal-hero p,
+        body:not(.dark) .feature-text p,
+        body:not(.dark) .topic-content p,
+        body:not(.dark) .journal-bottom p {
+            color: #52647b !important;
+        }
+
+        body:not(.dark) .feature-card {
+            background: #ffffff !important;
+            border: 1px solid #d8e4f0;
+            box-shadow: 0 15px 40px rgba(30, 60, 90, 0.10);
+        }
+
+        body:not(.dark) .topic-card {
+            background: #ffffff !important;
+            border: 1px solid #d8e4f0;
+            box-shadow: 0 8px 25px rgba(30, 60, 90, 0.07);
+        }
+
+        body:not(.dark) .journal-bottom {
+            background: linear-gradient(120deg, #e2f4ff, #f1f7ff) !important;
+            border: 1px solid #c9e5f5;
+        }
+
+        body:not(.dark) .topic-link:hover {
+            color: #087ca5 !important;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ШАПКА САЙТА -->
+
+<header class="header">
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">
+            Tech<span>News</span>
+        </a>
+
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="news.html">Новости</a>
+            <a href="article.html" class="active">Статьи</a>
+        </nav>
+
+        <button class="theme-btn" id="themeBtn">☾</button>
+
+    </div>
+</header>
+
+
+<main class="journal-page">
+
+    <!-- НОВАЯ ШАПКА СТРАНИЦЫ -->
+
+    <section class="journal-hero">
+
+        <div class="journal-container">
+
+            <span class="journal-tag">
+                TECHNEWS / DIGITAL MAGAZINE
+            </span>
+
+            <h1>
+                Идеи, которые<br>
+                <span>меняют будущее</span>
+            </h1>
+
+            <p>
+                Исследуем цифровой мир, открываем новые технологии
+                и рассказываем о разработках, которые уже сегодня
+                меняют нашу жизнь.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ГЛАВНАЯ СТАТЬЯ -->
+
+    <section class="journal-feature">
+
+        <div class="journal-heading">
+
+            <span class="journal-tag">
+                01 / ВЫБОР РЕДАКЦИИ
+            </span>
+
+            <h2>История технологий</h2>
+
+        </div>
+
+
+        <article class="feature-card">
+
+            <div class="feature-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200"
+                    alt="Планета Земля и цифровые технологии">
+
+            </div>
+
+
+            <div class="feature-text">
+
+                <span class="feature-label">
+                    ЦИФРОВОЙ МИР
+                </span>
+
+                <h2>
+                    Как цифровая революция
+                    меняет нашу планету
+                </h2>
+
+                <p>
+                    Интернет объединил миллионы людей,
+                    сделал информацию доступнее и открыл
+                    совершенно новые возможности для общения,
+                    обучения и работы.
+                </p>
+
+                <p>
+                    Сегодня цифровые технологии развиваются
+                    практически во всех сферах. Современные
+                    системы помогают создавать проекты,
+                    обмениваться информацией и решать сложные задачи.
+                </p>
+
+                <p>
+                    В будущем технологии продолжат менять
+                    привычный образ жизни, открывая новые
+                    возможности для науки, образования и бизнеса.
+                </p>
+
+                <span class="feature-date">
+                    17 декабря 2026 · 5 минут чтения
+                </span>
+
+                <a href="news.html" class="journal-button">
+                    Читать новости →
+                </a>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- ПОПУЛЯРНЫЕ ТЕМЫ -->
+
+    <section class="topics-section">
+
+        <div class="journal-heading">
+
+            <span class="journal-tag">
+                02 / НАПРАВЛЕНИЯ
+            </span>
+
+            <h2>Мир новых открытий</h2>
+
+        </div>
+
+
+        <div class="topics-grid">
+
+
+            <!-- КАРТОЧКА 1 -->
+
+            <article class="topic-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=900"
+                    alt="Современный робот">
+
+                <div class="topic-content">
+
+                    <span class="topic-category">
+                        РОБОТОТЕХНИКА
+                    </span>
+
+                    <h3>
+                        Роботы рядом: как автоматизация помогает человеку
+                    </h3>
+
+                    <p>
+                        Роботизированные системы постепенно
+                        становятся частью производства,
+                        науки и повседневной жизни.
+                    </p>
+
+                    <a href="news.html" class="topic-link">
+                        Читать материалы →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- КАРТОЧКА 2 -->
+
+            <article class="topic-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900"
+                    alt="Электронная плата и микросхемы">
+
+                <div class="topic-content">
+
+                    <span class="topic-category">
+                        ЭЛЕКТРОНИКА
+                    </span>
+
+                    <h3>
+                        Микрочипы: маленькие детали больших технологий
+                    </h3>
+
+                    <p>
+                        Современные микросхемы используются
+                        в компьютерах, смартфонах и множестве
+                        других электронных устройств.
+                    </p>
+
+                    <a href="news.html" class="topic-link">
+                        Читать материалы →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- КАРТОЧКА 3 -->
+
+            <article class="topic-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900"
+                    alt="Цифровое обучение">
+
+                <div class="topic-content">
+
+                    <span class="topic-category">
+                        ОБРАЗОВАНИЕ
+                    </span>
+
+                    <h3>
+                        Обучение будущего: знания без границ
+                    </h3>
+
+                    <p>
+                        Цифровые платформы и онлайн-инструменты
+                        открывают новые способы получения знаний.
+                    </p>
+
+                    <a href="news.html" class="topic-link">
+                        Читать материалы →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- КАРТОЧКА 4 -->
+
+            <article class="topic-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900"
+                    alt="Команда работает над цифровым проектом">
+
+                <div class="topic-content">
+
+                    <span class="topic-category">
+                        IT-КОМАНДЫ
+                    </span>
+
+                    <h3>
+                        Как создаются современные цифровые проекты
+                    </h3>
+
+                    <p>
+                        За каждым успешным продуктом стоит
+                        работа дизайнеров, разработчиков
+                        и специалистов разных направлений.
+                    </p>
+
+                    <a href="news.html" class="topic-link">
+                        Читать материалы →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- КАРТОЧКА 5 -->
+
+            <article class="topic-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=900"
+                    alt="Компьютерная безопасность">
+
+                <div class="topic-content">
+
+                    <span class="topic-category">
+                        КИБЕРБЕЗОПАСНОСТЬ
+                    </span>
+
+                    <h3>
+                        Защита данных в современном интернете
+                    </h3>
+
+                    <p>
+                        Почему цифровая безопасность важна
+                        и как технологии помогают защищать
+                        личную информацию.
+                    </p>
+
+                    <a href="news.html" class="topic-link">
+                        Читать материалы →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- КАРТОЧКА 6 -->
+
+            <article class="topic-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900"
+                    alt="Космос и звёздное небо">
+
+                <div class="topic-content">
+
+                    <span class="topic-category">
+                        КОСМИЧЕСКИЕ ТЕХНОЛОГИИ
+                    </span>
+
+                    <h3>
+                        Новые горизонты: технологии исследования космоса
+                    </h3>
+
+                    <p>
+                        Спутники, телескопы и автоматические
+                        аппараты помогают изучать Вселенную
+                        и расширять знания человечества.
+                    </p>
+
+                    <a href="news.html" class="topic-link">
+                        Читать материалы →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ЗАКЛЮЧИТЕЛЬНЫЙ БЛОК -->
+
+    <section class="journal-container">
+
+        <div class="journal-bottom">
+
+            <span class="journal-tag">
+                TECHNEWS
+            </span>
+
+            <h2>
+                Будущее начинается сегодня
+            </h2>
+
+            <p>
+                Изучай новое, интересуйся технологиями
+                и открывай для себя мир цифровых возможностей.
+            </p>
+
+            <a href="news.html" class="journal-button">
+                Перейти к новостям →
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ПОДВАЛ -->
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <a href="index.html" class="logo">
+            Tech<span>News</span>
+        </a>
+
+        <p>© 2026 TechNews. Учебный проект.</p>
+
+        <p>Новости и статьи о технологиях</p>
+
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

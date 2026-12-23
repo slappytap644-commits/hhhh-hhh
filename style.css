@@ -1,0 +1,990 @@
+/* ==========================================
+   TECHNEWS — STYLE CSS
+========================================== */
+
+/* ОСНОВНЫЕ НАСТРОЙКИ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d18;
+    color: #f1f5f9;
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: min(1180px, 90%);
+    margin: 0 auto;
+}
+
+/* ==========================================
+   ШАПКА САЙТА
+========================================== */
+
+.header {
+    width: 100%;
+    background: #0c1424;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    min-height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #ffffff;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav a {
+    color: #b8c5d8;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: #38bdf8;
+}
+
+.theme-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #263750;
+    border-radius: 12px;
+    background: #142238;
+    color: #ffffff;
+    font-size: 21px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.theme-btn:hover {
+    background: #1e3a5f;
+    transform: rotate(15deg);
+}
+
+/* ==========================================
+   ГЛАВНЫЙ ЭКРАН
+========================================== */
+
+.hero {
+    min-height: 560px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 75px 7%;
+    background:
+        radial-gradient(circle at 80% 50%, #102d50 0%, transparent 42%),
+        linear-gradient(120deg, #080d18, #0b172b);
+}
+
+.hero-content {
+    width: 53%;
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+    padding-left: 35px;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    color: #ffffff;
+    font-size: clamp(36px, 4.5vw, 58px);
+    line-height: 1.13;
+    font-weight: 800;
+    margin-bottom: 25px;
+    max-width: 650px;
+}
+
+.hero p {
+    color: #a9b8cc;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 520px;
+}
+
+.hero-image {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 43%;
+    max-width: 550px;
+    z-index: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 28px;
+    border: 1px solid rgba(56,189,248,0.25);
+    box-shadow: 0 25px 70px rgba(0,0,0,0.5);
+}
+
+/* ==========================================
+   ОБЩИЕ СЕКЦИИ
+========================================== */
+
+.section {
+    padding-top: 85px;
+    padding-bottom: 85px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.small-title {
+    display: block;
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2,
+.categories-section h2,
+.subscribe-section h2 {
+    color: #ffffff;
+    font-size: 34px;
+    line-height: 1.25;
+    font-weight: 800;
+}
+
+/* ==========================================
+   КАРТОЧКИ НОВОСТЕЙ
+========================================== */
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.news-card {
+    background: #111d30;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 19px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.news-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(56,189,248,0.45);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+}
+
+.news-card > img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: #17243a;
+}
+
+.news-info {
+    padding: 23px;
+}
+
+.news-category {
+    display: inline-block;
+    color: #38bdf8;
+    background: rgba(56,189,248,0.1);
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.news-info h3 {
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.news-info p {
+    color: #9eacc0;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 16px;
+}
+
+.card-bottom span {
+    color: #71839c;
+    font-size: 12px;
+}
+
+.read-link {
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.read-link:hover {
+    color: #ffffff;
+}
+
+/* ==========================================
+   ПОПУЛЯРНЫЕ КАТЕГОРИИ
+========================================== */
+
+.categories-section {
+    padding: 85px 0;
+    background: #0c1424;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.categories-section h2 {
+    margin-bottom: 35px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    display: block;
+    padding: 28px 23px;
+    background: #111d30;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 17px;
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    border-color: #38bdf8;
+    background: #14243b;
+}
+
+.category-card > span {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.category-card h3 {
+    color: #ffffff;
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.category-card p {
+    color: #91a2b9;
+    font-size: 13px;
+}
+
+/* ==========================================
+   ФОРМА ОБРАТНОЙ СВЯЗИ
+========================================== */
+
+.subscribe-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.subscribe-section h2 {
+    margin-bottom: 17px;
+}
+
+.subscribe-section > div > p {
+    color: #9eacc0;
+    font-size: 15px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 16px 18px;
+    background: #111d30;
+    border: 1px solid #263750;
+    border-radius: 11px;
+    color: #ffffff;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56,189,248,0.1);
+}
+
+.contact-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #72839b;
+}
+
+.main-btn {
+    display: inline-block;
+    padding: 15px 23px;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(14,165,233,0.25);
+}
+
+#formMessage {
+    font-size: 14px;
+}
+
+/* ==========================================
+   ПОИСК И ФИЛЬТРЫ НОВОСТЕЙ
+========================================== */
+
+.search-box,
+.filter-box {
+    margin-bottom: 20px;
+}
+
+#searchInput,
+#categoryFilter {
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #263750;
+    background: #111d30;
+    color: #ffffff;
+    outline: none;
+    font-size: 14px;
+}
+
+#searchInput {
+    width: 100%;
+    max-width: 450px;
+}
+
+#categoryFilter {
+    min-width: 200px;
+}
+
+#searchInput:focus,
+#categoryFilter:focus {
+    border-color: #38bdf8;
+}
+
+#searchInput::placeholder {
+    color: #72839b;
+}
+
+#newsCount {
+    color: #9eacc0;
+    font-size: 14px;
+    margin: 20px 0;
+}
+
+#emptyMessage {
+    color: #a9b8cc;
+    padding: 25px 0;
+}
+
+/* ==========================================
+   СТРАНИЦА СТАТЬИ — ОСНОВНЫЕ СТИЛИ
+========================================== */
+
+#articleContent {
+    width: min(900px, 90%);
+    margin: 0 auto;
+    padding: 70px 0;
+}
+
+#articleContent h1 {
+    color: #ffffff;
+    font-size: 42px;
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+.article-meta {
+    color: #8192a9;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.article-image {
+    width: 100%;
+    max-height: 470px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin: 25px 0 35px;
+}
+
+.article-body p {
+    color: #c0ccdc;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 23px;
+}
+
+.article-actions {
+    margin-top: 35px;
+}
+
+.favorite-btn {
+    padding: 13px 20px;
+    border-radius: 10px;
+    border: 1px solid #38bdf8;
+    background: transparent;
+    color: #38bdf8;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.favorite-btn:hover,
+.favorite-btn.selected {
+    background: #0ea5e9;
+    color: #ffffff;
+}
+
+/* ==========================================
+   ДРУГИЕ СТАТЬИ
+========================================== */
+
+.other-articles {
+    padding: 70px 0;
+}
+
+.other-articles h2 {
+    color: #ffffff;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+/* ==========================================
+   ПОДВАЛ
+========================================== */
+
+.footer {
+    background: #0c1424;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 30px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-content p {
+    color: #8192a9;
+    font-size: 13px;
+}
+
+/* ==========================================
+   ТЁМНАЯ ТЕМА
+========================================== */
+
+body.dark {
+    background: #080d18;
+    color: #f1f5f9;
+}
+
+body.dark .header,
+body.dark .footer {
+    background: #0c1424;
+}
+
+body.dark .news-card,
+body.dark .category-card {
+    background: #111d30;
+}
+
+/* ==========================================
+   СВЕТЛАЯ ТЕМА
+========================================== */
+
+body.light-theme {
+    background: #f2f6fc;
+    color: #17243a;
+}
+
+body.light-theme .header,
+body.light-theme .footer {
+    background: #ffffff;
+}
+
+body.light-theme .nav a {
+    color: #263750;
+}
+
+body.light-theme .section-heading h2,
+body.light-theme .other-articles h2 {
+    color: #17243a;
+}
+
+body.light-theme .news-card,
+body.light-theme .category-card {
+    background: #ffffff;
+    color: #17243a;
+}
+
+body.light-theme .news-info h3,
+body.light-theme .category-card h3 {
+    color: #17243a;
+}
+
+body.light-theme .news-info p,
+body.light-theme .category-card p {
+    color: #64748b;
+}
+
+/* ==========================================
+   СВЕТЛАЯ ТЕМА — ГЛАВНАЯ СТРАНИЦА
+========================================== */
+
+.home-page.light-theme {
+    background: #f2f6fc;
+    color: #17243a;
+}
+
+.home-page.light-theme .header,
+.home-page.light-theme .footer,
+.home-page.light-theme .categories-section {
+    background: #ffffff;
+}
+
+.home-page.light-theme .logo,
+.home-page.light-theme .section-heading h2,
+.home-page.light-theme .categories-section h2,
+.home-page.light-theme .subscribe-section h2 {
+    color: #17243a;
+}
+
+.home-page.light-theme .nav a {
+    color: #263750;
+}
+
+.home-page.light-theme .nav a:hover,
+.home-page.light-theme .nav a.active {
+    color: #0284c7;
+}
+
+.home-page.light-theme .hero {
+    background:
+        radial-gradient(circle at 80% 50%, #d9efff 0%, transparent 42%),
+        linear-gradient(120deg, #f2f6fc, #e5eef9);
+}
+
+.home-page.light-theme .hero h1 {
+    color: #17243a;
+}
+
+.home-page.light-theme .hero p,
+.home-page.light-theme .subscribe-section > div > p {
+    color: #52647b;
+}
+
+.home-page.light-theme .news-card,
+.home-page.light-theme .category-card {
+    background: #ffffff;
+    border-color: #dce5f0;
+}
+
+.home-page.light-theme .news-info h3,
+.home-page.light-theme .category-card h3 {
+    color: #17243a;
+}
+
+.home-page.light-theme .news-info p,
+.home-page.light-theme .category-card p {
+    color: #64748b;
+}
+
+.home-page.light-theme .card-bottom {
+    border-color: #e2e8f0;
+}
+
+.home-page.light-theme .card-bottom span {
+    color: #718096;
+}
+
+.home-page.light-theme .contact-form input,
+.home-page.light-theme .contact-form textarea {
+    background: #ffffff;
+    color: #17243a;
+    border-color: #cbd5e1;
+}
+
+.home-page.light-theme .contact-form input::placeholder,
+.home-page.light-theme .contact-form textarea::placeholder {
+    color: #718096;
+}
+
+.home-page.light-theme .theme-btn {
+    background: #e8f1fb;
+    color: #17243a;
+    border-color: #cbd5e1;
+}
+
+.home-page.light-theme .footer-content p {
+    color: #64748b;
+}
+
+/* ==========================================
+   ГЛАВНАЯ — ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ
+========================================== */
+
+.home-page .hero-content {
+    padding-left: 35px;
+}
+
+.home-page .hero-image {
+    width: 43%;
+    max-width: 550px;
+}
+
+.home-page .hero-image img {
+    height: 380px;
+}
+
+/* ==========================================
+   СВЕТЛАЯ ТЕМА — СТРАНИЦА СТАТЬИ
+   ИЗМЕНЕНИЯ ТОЛЬКО ДЛЯ СТАТЬИ
+========================================== */
+
+body.light-theme #articleContent {
+    color: #17243a;
+}
+
+body.light-theme #articleContent h1,
+body.light-theme #articleContent h2 {
+    color: #17243a;
+}
+
+body.light-theme #articleContent .article-meta {
+    color: #64748b;
+}
+
+body.light-theme #articleContent .article-body {
+    color: #334155;
+}
+
+body.light-theme #articleContent .article-body p {
+    color: #334155;
+}
+
+body.light-theme #articleContent .news-category {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+body.light-theme #articleContent .favorite-btn {
+    background: #ffffff;
+    color: #0284c7;
+    border-color: #0284c7;
+}
+
+body.light-theme #articleContent .favorite-btn:hover,
+body.light-theme #articleContent .favorite-btn.selected {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+/* Светлый фон дополнительных материалов статьи */
+
+body.light-theme .other-articles {
+    background: #f2f6fc;
+}
+
+body.light-theme .other-articles h2 {
+    color: #17243a;
+}
+
+body.light-theme .other-articles .news-card {
+    background: #ffffff;
+    border-color: #dce5f0;
+}
+
+body.light-theme .other-articles .news-info h3 {
+    color: #17243a;
+}
+
+body.light-theme .other-articles .news-info p {
+    color: #64748b;
+}
+
+body.light-theme .other-articles .card-bottom {
+    border-color: #e2e8f0;
+}
+
+body.light-theme .other-articles .card-bottom span {
+    color: #718096;
+}
+
+/* ==========================================
+   АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ
+========================================== */
+
+@media (max-width: 900px) {
+
+    .hero {
+        min-height: 480px;
+        padding: 60px 5%;
+    }
+
+    .hero-content {
+        width: 55%;
+        padding-left: 10px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero-image {
+        right: 3%;
+        width: 42%;
+    }
+
+    .hero-image img {
+        height: 300px;
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .subscribe-section {
+        gap: 35px;
+    }
+
+    .footer-content {
+        flex-wrap: wrap;
+    }
+}
+
+/* ==========================================
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+========================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .nav-container {
+        min-height: 68px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav {
+        gap: 15px;
+    }
+
+    .nav a {
+        font-size: 13px;
+    }
+
+    .theme-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 55px 5% 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .hero-content {
+        width: 100%;
+        padding-left: 8px;
+    }
+
+    .hero-label {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-image {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: 100%;
+        max-width: none;
+    }
+
+    .hero-image img {
+        width: 100%;
+        height: 250px;
+    }
+
+    .section {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .section-heading h2,
+    .categories-section h2,
+    .subscribe-section h2 {
+        font-size: 27px;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .news-card > img {
+        height: 220px;
+    }
+
+    .categories-section {
+        padding: 55px 0;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subscribe-section {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    #articleContent {
+        padding: 45px 0;
+    }
+
+    #articleContent h1 {
+        font-size: 30px;
+    }
+
+    .article-body p {
+        font-size: 15px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
